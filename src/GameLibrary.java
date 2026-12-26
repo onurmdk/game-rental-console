@@ -5,12 +5,12 @@ public class GameLibrary {
         this.games = games;
     }
 
-    public void allGames(){
+    public void allGames() {
         for (int i = 0; i < games.length; i++){
-            System.out.println(i+1 +". " + games[i]);
+            System.out.println( i+1 + ". " + games[i].getName());
         }
     }
     public void selectGame(int index){
-        System.out.println(games[index]);
+        System.out.println(games[index].getName());
     }
 }
