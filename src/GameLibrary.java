@@ -10,7 +10,7 @@ public class GameLibrary {
             System.out.println( i+1 + ". " + games[i].getName());
         }
     }
-    public void selectGame(int index){
-        System.out.println(games[index].getName());
+    public Game selectGame(int index){
+        return games[index];
     }
 }

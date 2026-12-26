@@ -2,9 +2,9 @@ public class Listing {
     private int maxDay;
     private int minDay;
     private double rentFeePerDay;
-    private GameLibrary game;
+    private Game game;
 
-    public Listing(int maxDay, int minDay, double rentFeePerDay, GameLibrary game) {
+    public Listing(int maxDay, int minDay, double rentFeePerDay, Game game) {
         if (minDay <= 0){
             throw new IllegalArgumentException("Invalid Minimum Day.");
         }

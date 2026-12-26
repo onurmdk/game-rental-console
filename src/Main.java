@@ -7,5 +7,6 @@ void main() {
     int selectedGame = scanner.nextInt();
     int selectedGameIndex = selectedGame - 1;
     System.out.print(selectedGame + ". " );
-    games.selectGame(selectedGameIndex);
+    System.out.println(games.selectGame(selectedGameIndex).getName());
+
 }
