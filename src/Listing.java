@@ -4,7 +4,7 @@ public class Listing {
     private double rentFeePerDay;
     private Game game;
 
-    public Listing(int maxDay, int minDay, double rentFeePerDay, Game game) {
+    public Listing(int minDay, int maxDay, double rentFeePerDay, Game game) {
         if (minDay <= 0){
             throw new IllegalArgumentException("Invalid Minimum Day.");
         }
@@ -18,5 +18,9 @@ public class Listing {
         this.minDay = minDay;
         this.rentFeePerDay = rentFeePerDay;
         this.game = game;
+    }
+
+    public void showList(){
+        System.out.println("Game: " + game.getName() + "\nMinimum and Maximum Day: " + minDay + " - " + maxDay + "\nFee per Day: " + rentFeePerDay);
     }
 }
