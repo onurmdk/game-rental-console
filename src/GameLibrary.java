@@ -14,6 +14,9 @@ public class GameLibrary {
         if (index>=0 && index< games.length){
             return games[index];
         }
+//        else if (index instanceof String) {
+//            throw new IllegalArgumentException("Invalid char");
+//        }
         else {
             throw new IllegalArgumentException("Invalid number");
         }
