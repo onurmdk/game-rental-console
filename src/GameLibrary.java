@@ -11,6 +11,11 @@ public class GameLibrary {
         }
     }
     public Game selectGame(int index){
-        return games[index];
+        if (index>=0 && index< games.length){
+            return games[index];
+        }
+        else {
+            throw new IllegalArgumentException("Invalid number");
+        }
     }
 }
