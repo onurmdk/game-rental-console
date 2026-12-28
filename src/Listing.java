@@ -1,3 +1,5 @@
+import java.util.ArrayList;
+
 public class Listing {
     private int maxDay;
     private int minDay;
@@ -23,4 +25,9 @@ public class Listing {
     public void showList(){
         System.out.println("Game: " + game.getName() + "\nMinimum and Maximum Day: " + minDay + " - " + maxDay + "\nFee per Day: " + rentFeePerDay);
     }
+//    public void allList(ArrayList<Listing> list){
+//        for (Listing listing : list){
+//            System.out.println("Game: " + game.getName() + "\nMinimum and Maximum Day: " + minDay + " - " + maxDay + "\nFee per Day: " + rentFeePerDay);
+//        }
+//    }
 }

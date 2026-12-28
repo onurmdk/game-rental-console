@@ -5,6 +5,7 @@ void main() {
     int selectedGame, selectedGameIndex, minDay, maxDay;
     double rentFeePerDay;
     int isRunning = 0;
+    ArrayList<Listing> listings= new ArrayList<>();
 
     while(isRunning!=-1){
         System.out.println("================MENU================");
@@ -32,14 +33,20 @@ void main() {
                 System.out.println("Enter a Maximum day");
                 maxDay = scanner.nextInt();
 
-                Listing list1 = new Listing(minDay,maxDay,rentFeePerDay,games.selectGame(selectedGameIndex));
-                list1.showList();
+                listings.add(new Listing(minDay,maxDay,rentFeePerDay,games.selectGame(selectedGameIndex)));
 
                 System.out.println("Created");
 
                 break;
             case 2:
-                System.out.println("all");
+                if (listings.isEmpty()){
+                    System.out.println("List is empty.");
+                    break;
+                }
+                for (Listing listing : listings){
+                    listing.showList();
+                    System.out.println("==========================");
+                }
                 break;
             case 3:
                 System.out.println("quit");
