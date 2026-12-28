@@ -2,7 +2,7 @@ void main() {
     Scanner scanner = new Scanner(System.in);
     GameLibrary games = new GameLibrary();
 
-    int selectedGame, selectedGameIndex, minDay, maxDay;
+    int selectedGame, selectedGameIndex, minDay, maxDay, selectedOption = 0;
     double rentFeePerDay;
     int isRunning = 0;
     ArrayList<Listing> listings= new ArrayList<>();
@@ -13,50 +13,57 @@ void main() {
         System.out.println("2. All listings");
         System.out.println("3. Quit");
 
-        int selectedOption = scanner.nextInt();
+        try {
+            selectedOption = scanner.nextInt();
 
-        switch (selectedOption){
-            case 1:
-                System.out.println("Select a game.");
-                games.allGames();
-                selectedGame = scanner.nextInt();
-                selectedGameIndex = selectedGame - 1;
-                System.out.print(selectedGame + ". " );
-                System.out.println(games.selectGame(selectedGameIndex).getName());
+            switch (selectedOption){
+                case 1:
+                    System.out.println("Select a game.");
 
-                System.out.println("Enter a fee per day.");
-                rentFeePerDay = scanner.nextDouble();
+                    games.allGames();
 
-                System.out.println("Enter a Minimum day");
-                minDay = scanner.nextInt();
+                    selectedGame = scanner.nextInt();
+                    selectedGameIndex = selectedGame - 1;
 
-                System.out.println("Enter a Maximum day");
-                maxDay = scanner.nextInt();
+                    System.out.print(selectedGame + ". " );
+                    System.out.println(games.selectGame(selectedGameIndex).getName());
 
-                listings.add(new Listing(minDay,maxDay,rentFeePerDay,games.selectGame(selectedGameIndex)));
+                    System.out.println("Enter a fee per day.");
+                    rentFeePerDay = scanner.nextDouble();
 
-                System.out.println("Created");
+                    System.out.println("Enter a Minimum day");
+                    minDay = scanner.nextInt();
 
-                break;
-            case 2:
-                if (listings.isEmpty()){
-                    System.out.println("List is empty.");
+                    System.out.println("Enter a Maximum day");
+                    maxDay = scanner.nextInt();
+
+                    listings.add(new Listing(minDay,maxDay,rentFeePerDay,games.selectGame(selectedGameIndex)));
+
+                    System.out.println("Created.");
+
                     break;
-                }
-                for (Listing listing : listings){
-                    listing.showList();
-                    System.out.println("==========================");
-                }
-                break;
-            case 3:
-                System.out.println("quit");
-                isRunning = -1;
-                break;
-            default:
-                System.out.println("invalid value");
-                break;
+                case 2:
+                    if (listings.isEmpty()){
+                        System.out.println("List is empty.");
+                        break;
+                    }
+                    for (Listing listing : listings){
+                        listing.showList();
+                        System.out.println("==========================");
+                    }
+                    break;
+                case 3:
+                    System.out.println("quit");
+                    isRunning = -1;
+                    break;
+                default:
+                    System.out.println("invalid value");
+                    break;
+            }
         }
-
-
+        catch (IllegalArgumentException | InputMismatchException e){
+            System.out.println("Enter a valid value.");
+            scanner.nextLine();
+        }
     }
 }
