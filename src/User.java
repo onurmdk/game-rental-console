@@ -6,8 +6,6 @@ public class User {
         if (username.isBlank() || password.isBlank()){
             throw new IllegalArgumentException("Please fill in all required fields.");
         }
-//        else if (username users check) {}
-
         else{
             this.username = username;
             this.password = password;
