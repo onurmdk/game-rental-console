@@ -12,6 +12,15 @@ public class User {
         }
     }
 
+    public boolean checkPassword(String password){
+        if (!this.password.equals(password)){
+            return false;
+        }
+        else{
+            return true;
+        }
+    }
+
     public String getUsername() {
         return username;
     }

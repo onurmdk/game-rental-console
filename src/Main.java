@@ -29,7 +29,14 @@ void main() {
                     username = scanner.nextLine();
                     System.out.println("Password: ");
                     password = scanner.nextLine();
-                    isLogin = 0;
+                    if (allUsers.login(username, password)){
+                        System.out.println("Logged in");
+                        isLogin = 0;
+                        isRunning = -1;
+                    }
+                    else{
+                        System.out.println("Login failed. Check informations.");
+                    }
                     break;
                 case 2:
                     System.out.println("Username: ");
@@ -37,8 +44,11 @@ void main() {
                     System.out.println("Password: ");
                     password = scanner.nextLine();
 
-                    allUsers.register(username,password);
-                    isLogin = 0;
+                    if (allUsers.register(username,password)){
+                        System.out.println("Welcome! You are signed in ");
+                        isLogin = 0;
+                        isRunning = -1;
+                    }
                     break;
                 case 3:
                     System.out.println("exit");
