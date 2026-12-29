@@ -1,12 +1,12 @@
 import java.util.ArrayList;
 
-public class AllUsers {
+public class UserRegistry {
     private ArrayList<User> users = new ArrayList<>();
 
     public boolean register(String username, String password){
         for(User user : users){
             if (username.equals(user.getUsername())){
-                System.out.println("This username all ready taken.");
+                System.out.println("This username is already taken.");
                 return false;
             }
         }

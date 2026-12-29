@@ -25,8 +25,8 @@ public class User {
         return username;
     }
 
-    public void setPassword(String password,String newPassword) {
-        if (!this.password.equals(password)){
+    public void changePassword(String currentPassword,String newPassword) {
+        if (!this.password.equals(currentPassword)){
             throw new IllegalArgumentException("Incorrect password");
         } else if (newPassword.isBlank()) {
             throw new IllegalArgumentException("Please fill in all required fields.");

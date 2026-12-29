@@ -3,25 +3,25 @@ import static java.lang.Integer.parseInt;
 
 void main() {
     Scanner scanner = new Scanner(System.in);
-    GameLibrary games = new GameLibrary();
+    GameLibrary gameLibrary = new GameLibrary();
 
-    int selectedGame, selectedGameIndex, minDay, maxDay, selectedOption = 0;
+    int gameNumber, gameIndex, minDay, maxDay, selectedOption = 0;
     double rentFeePerDay;
-    int isRunning = 0, isLogin = -1;
+    boolean isRunning = true, isLoggedIn = false;
     ArrayList<Listing> listings= new ArrayList<>();
-    AllUsers allUsers = new AllUsers();
+    UserRegistry userRegistry = new UserRegistry();
     String username,password;
 
-    while(isRunning != -1){
+    while(isRunning){
         System.out.println("================MENU================");
         System.out.println("1. Login");
         System.out.println("2. Register");
         System.out.println("3. Quit");
 
         try {
-            String selectedOptionInt = scanner.nextLine();
+            String optionInput = scanner.nextLine();
 
-            selectedOption = parseInt(selectedOptionInt);
+            selectedOption = parseInt(optionInput);
 
             switch (selectedOption){
                 case 1:
@@ -29,13 +29,12 @@ void main() {
                     username = scanner.nextLine();
                     System.out.println("Password: ");
                     password = scanner.nextLine();
-                    if (allUsers.login(username, password)){
+                    if (userRegistry.login(username, password)){
                         System.out.println("Logged in");
-                        isLogin = 0;
-                        isRunning = -1;
+                        isLoggedIn = true;
                     }
                     else{
-                        System.out.println("Login failed. Check informations.");
+                        System.out.println("Login failed. Check your username and password.");
                     }
                     break;
                 case 2:
@@ -44,26 +43,28 @@ void main() {
                     System.out.println("Password: ");
                     password = scanner.nextLine();
 
-                    if (allUsers.register(username,password)){
-                        System.out.println("Welcome! You are signed in ");
-                        isLogin = 0;
-                        isRunning = -1;
+                    if (userRegistry.register(username,password)){
+                        System.out.println("Registration successful. You are now logged in.");
+                        isLoggedIn = true;
                     }
                     break;
                 case 3:
-                    System.out.println("exit");
-                    isRunning = -1;
+                    System.out.println("Goodbye!");
+                    isRunning = false;
                     break;
                 default:
-                    System.out.println("gecersiz");
+                    System.out.println("Invalid option.");
                     break;
             }
         }
+        catch (NumberFormatException e){
+            System.out.println("Invalid input.");
+        }
         catch (IllegalArgumentException | InputMismatchException e){
-            System.out.println("Enter a valid value.");
+            System.out.println(e.getMessage());
         }
 
-        while(isLogin != -1){
+        while(isLoggedIn){
             System.out.println("================MENU================");
             System.out.println("1. Create new listing");
             System.out.println("2. All listings");
@@ -71,68 +72,71 @@ void main() {
             System.out.println("4. Quit");
 
             try {
-                String selectedOptionInt = scanner.nextLine();
+                String optionInput = scanner.nextLine();
 
-                selectedOption = parseInt(selectedOptionInt);
+                selectedOption = parseInt(optionInput);
 
                 switch (selectedOption){
                     case 1:
-                        System.out.println("Select a game.");
+                        System.out.println("Select a game:");
 
-                        games.allGames();
+                        gameLibrary.printGames();
 
-                        String selectedGameS = scanner.nextLine();
+                        String gameInput = scanner.nextLine();
 
-                        selectedGame = parseInt(selectedGameS);
+                        gameNumber = parseInt(gameInput);
 
-                        selectedGameIndex = selectedGame - 1;
+                        gameIndex = gameNumber - 1;
 
-                        System.out.print(selectedGame + ". " );
-                        System.out.println(games.selectGame(selectedGameIndex).getName());
+                        System.out.print(gameNumber + ". " );
+                        System.out.println(gameLibrary.getGame(gameIndex).getName());
 
-                        System.out.println("Enter a fee per day.");
-                        String rentFeePerDayS = scanner.nextLine();
-                        rentFeePerDay = parseDouble(rentFeePerDayS);
+                        System.out.println("Enter the daily rental fee:");
+                        String feeInput = scanner.nextLine();
+                        rentFeePerDay = parseDouble(feeInput);
 
-                        System.out.println("Enter a Minimum day");
-                        String minDayS = scanner.nextLine();
-                        minDay = parseInt(minDayS);
+                        System.out.println("Enter the minimum number of days:");
+                        String minDaysInput = scanner.nextLine();
+                        minDay = parseInt(minDaysInput);
 
-                        System.out.println("Enter a Maximum day");
-                        String maxDayS = scanner.nextLine();
-                        maxDay = parseInt(maxDayS);
+                        System.out.println("Enter the maximum number of days:");
+                        String maxDaysInput = scanner.nextLine();
+                        maxDay = parseInt(maxDaysInput);
 
-                        listings.add(new Listing(minDay,maxDay,rentFeePerDay,games.selectGame(selectedGameIndex)));
+                        listings.add(new Listing(minDay,maxDay,rentFeePerDay,gameLibrary.getGame(gameIndex)));
 
-                        System.out.println("Created.");
+                        System.out.println("Listing created.");
 
                         break;
                     case 2:
                         if (listings.isEmpty()){
-                            System.out.println("List is empty.");
+                            System.out.println("There are no listings yet.");
                             break;
                         }
                         for (Listing listing : listings){
-                            listing.showList();
+                            listing.printDetails();
                             System.out.println("==========================");
                         }
                         break;
                     case 3:
                         System.out.println("Logging out.");
-                        isLogin = -1;
-                        isRunning = 0;
+                        isLoggedIn = false;
                         break;
                     case 4:
-                        System.out.println("quit");
-                        isLogin = -1;
+                        System.out.println("Goodbye!");
+                        isLoggedIn = false;
+                        isRunning = false;
                         break;
                     default:
-                        System.out.println("invalid value");
+                        System.out.println("Invalid option.");
                         break;
                 }
             }
+            catch (NumberFormatException e){
+                System.out.println("Invalid input.");
+            }
             catch (IllegalArgumentException | InputMismatchException e){
-                System.out.println("Enter a valid value.");
+                System.out.println(e.getMessage());
             }
         }
     }

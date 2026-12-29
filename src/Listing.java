@@ -1,5 +1,3 @@
-import java.util.ArrayList;
-
 public class Listing {
     private int maxDay;
     private int minDay;
@@ -8,13 +6,13 @@ public class Listing {
 
     public Listing(int minDay, int maxDay, double rentFeePerDay, Game game) {
         if (minDay <= 0){
-            throw new IllegalArgumentException("Invalid Minimum Day.");
+            throw new IllegalArgumentException("Minimum days must be at least 1.");
         }
         if (minDay > maxDay){
-            throw new IllegalArgumentException("Invalid day.");
+            throw new IllegalArgumentException("Maximum days cannot be less than minimum days.");
         }
         if (rentFeePerDay <= 0){
-            throw new IllegalArgumentException("Invalid Fee.");
+            throw new IllegalArgumentException("Fee must be greater than 0.");
         }
         this.maxDay = maxDay;
         this.minDay = minDay;
@@ -22,12 +20,7 @@ public class Listing {
         this.game = game;
     }
 
-    public void showList(){
-        System.out.println("Game: " + game.getName() + "\nMinimum and Maximum Day: " + minDay + " - " + maxDay + "\nFee per Day: " + rentFeePerDay);
+    public void printDetails(){
+        System.out.println("Game: " + game.getName() + "\nRental period (days): " + minDay + " - " + maxDay + "\nDaily fee: " + rentFeePerDay);
     }
-//    public void allList(ArrayList<Listing> list){
-//        for (Listing listing : list){
-//            System.out.println("Game: " + game.getName() + "\nMinimum and Maximum Day: " + minDay + " - " + maxDay + "\nFee per Day: " + rentFeePerDay);
-//        }
-//    }
 }
