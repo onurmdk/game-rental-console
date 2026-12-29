@@ -62,73 +62,81 @@ void main() {
         catch (IllegalArgumentException | InputMismatchException e){
             System.out.println("Enter a valid value.");
         }
-    }
 
+        while(isLogin != -1){
+            System.out.println("================MENU================");
+            System.out.println("1. Create new listing");
+            System.out.println("2. All listings");
+            System.out.println("3. Log out");
+            System.out.println("4. Quit");
 
-    while(isLogin != -1){
-        System.out.println("================MENU================");
-        System.out.println("1. Create new listing");
-        System.out.println("2. All listings");
-        System.out.println("3. Quit");
+            try {
+                String selectedOptionInt = scanner.nextLine();
 
-        try {
-            String selectedOptionInt = scanner.nextLine();
+                selectedOption = parseInt(selectedOptionInt);
 
-            selectedOption = parseInt(selectedOptionInt);
+                switch (selectedOption){
+                    case 1:
+                        System.out.println("Select a game.");
 
-            switch (selectedOption){
-                case 1:
-                    System.out.println("Select a game.");
+                        games.allGames();
 
-                    games.allGames();
+                        String selectedGameS = scanner.nextLine();
 
-                    String selectedGameS = scanner.nextLine();
+                        selectedGame = parseInt(selectedGameS);
 
-                    selectedGame = parseInt(selectedGameS);
+                        selectedGameIndex = selectedGame - 1;
 
-                    selectedGameIndex = selectedGame - 1;
+                        System.out.print(selectedGame + ". " );
+                        System.out.println(games.selectGame(selectedGameIndex).getName());
 
-                    System.out.print(selectedGame + ". " );
-                    System.out.println(games.selectGame(selectedGameIndex).getName());
+                        System.out.println("Enter a fee per day.");
+                        String rentFeePerDayS = scanner.nextLine();
+                        rentFeePerDay = parseDouble(rentFeePerDayS);
 
-                    System.out.println("Enter a fee per day.");
-                    String rentFeePerDayS = scanner.nextLine();
-                    rentFeePerDay = parseDouble(rentFeePerDayS);
+                        System.out.println("Enter a Minimum day");
+                        String minDayS = scanner.nextLine();
+                        minDay = parseInt(minDayS);
 
-                    System.out.println("Enter a Minimum day");
-                    String minDayS = scanner.nextLine();
-                    minDay = parseInt(minDayS);
+                        System.out.println("Enter a Maximum day");
+                        String maxDayS = scanner.nextLine();
+                        maxDay = parseInt(maxDayS);
 
-                    System.out.println("Enter a Maximum day");
-                    String maxDayS = scanner.nextLine();
-                    maxDay = parseInt(maxDayS);
+                        listings.add(new Listing(minDay,maxDay,rentFeePerDay,games.selectGame(selectedGameIndex)));
 
-                    listings.add(new Listing(minDay,maxDay,rentFeePerDay,games.selectGame(selectedGameIndex)));
+                        System.out.println("Created.");
 
-                    System.out.println("Created.");
-
-                    break;
-                case 2:
-                    if (listings.isEmpty()){
-                        System.out.println("List is empty.");
                         break;
-                    }
-                    for (Listing listing : listings){
-                        listing.showList();
-                        System.out.println("==========================");
-                    }
-                    break;
-                case 3:
-                    System.out.println("quit");
-                    isLogin = -1;
-                    break;
-                default:
-                    System.out.println("invalid value");
-                    break;
+                    case 2:
+                        if (listings.isEmpty()){
+                            System.out.println("List is empty.");
+                            break;
+                        }
+                        for (Listing listing : listings){
+                            listing.showList();
+                            System.out.println("==========================");
+                        }
+                        break;
+                    case 3:
+                        System.out.println("Logging out.");
+                        isLogin = -1;
+                        isRunning = 0;
+                        break;
+                    case 4:
+                        System.out.println("quit");
+                        isLogin = -1;
+                        break;
+                    default:
+                        System.out.println("invalid value");
+                        break;
+                }
+            }
+            catch (IllegalArgumentException | InputMismatchException e){
+                System.out.println("Enter a valid value.");
             }
         }
-        catch (IllegalArgumentException | InputMismatchException e){
-            System.out.println("Enter a valid value.");
-        }
     }
+
+
+
 }
